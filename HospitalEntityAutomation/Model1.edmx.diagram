@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="0cff2bc3f7e04b8793c7b4961218601a" Name="Diagram1">
+        <EntityTypeShape EntityType="HospitalEfAutomationModel.Doktorlar" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalEfAutomationModel.Hastalar" Width="1.5" PointX="3" PointY="5.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalEfAutomationModel.Kullanicilar" Width="1.5" PointX="9.625" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalEfAutomationModel.Poliklinikler" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="HospitalEfAutomationModel.Receteler" Width="1.5" PointX="5.25" PointY="3" IsExpanded="true" />
+        <AssociationConnector Association="HospitalEfAutomationModel.FK__Doktorlar__Polik__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalEfAutomationModel.FK__Receteler__Dokto__5535A963" ManuallyRouted="false" />
+        <AssociationConnector Association="HospitalEfAutomationModel.FK__Receteler__Hasta__5441852A" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,328 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="HospitalEfAutomationModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Doktorlar">
+          <Key>
+            <PropertyRef Name="DoktorId" />
+          </Key>
+          <Property Name="DoktorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AdSoyad" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Brans" Type="nvarchar" MaxLength="100" />
+          <Property Name="Yas" Type="int" />
+          <Property Name="DiplomaNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="PoliklinikId" Type="int" />
+        </EntityType>
+        <EntityType Name="Hastalar">
+          <Key>
+            <PropertyRef Name="HastaId" />
+          </Key>
+          <Property Name="HastaId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AdSoyad" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="TcNo" Type="nvarchar" MaxLength="11" />
+          <Property Name="Yas" Type="int" />
+          <Property Name="Kilo" Type="int" />
+          <Property Name="Boy" Type="int" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="KullaniciId" />
+          </Key>
+          <Property Name="KullaniciId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AdSoyad" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="KullaniciAdi" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Sifre" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Mail" Type="nvarchar" MaxLength="100" />
+          <Property Name="Telefon" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Poliklinikler">
+          <Key>
+            <PropertyRef Name="PoliklinikId" />
+          </Key>
+          <Property Name="PoliklinikId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PoliklinikAd" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="KatNo" Type="int" />
+          <Property Name="OdaSayisi" Type="int" />
+          <Property Name="DoktorSayisi" Type="int" />
+        </EntityType>
+        <EntityType Name="Receteler">
+          <Key>
+            <PropertyRef Name="ReceteId" />
+          </Key>
+          <Property Name="ReceteId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HastaId" Type="int" Nullable="false" />
+          <Property Name="DoktorId" Type="int" Nullable="false" />
+          <Property Name="IlacAdi" Type="nvarchar" MaxLength="100" />
+          <Property Name="GunSayisi" Type="int" />
+          <Property Name="GunlukDoz" Type="int" />
+          <Property Name="Aciklama" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <Association Name="FK__Doktorlar__Polik__4E88ABD4">
+          <End Role="Poliklinikler" Type="Self.Poliklinikler" Multiplicity="0..1" />
+          <End Role="Doktorlar" Type="Self.Doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Poliklinikler">
+              <PropertyRef Name="PoliklinikId" />
+            </Principal>
+            <Dependent Role="Doktorlar">
+              <PropertyRef Name="PoliklinikId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Receteler__Dokto__5535A963">
+          <End Role="Doktorlar" Type="Self.Doktorlar" Multiplicity="1" />
+          <End Role="Receteler" Type="Self.Receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doktorlar">
+              <PropertyRef Name="DoktorId" />
+            </Principal>
+            <Dependent Role="Receteler">
+              <PropertyRef Name="DoktorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Receteler__Hasta__5441852A">
+          <End Role="Hastalar" Type="Self.Hastalar" Multiplicity="1" />
+          <End Role="Receteler" Type="Self.Receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hastalar">
+              <PropertyRef Name="HastaId" />
+            </Principal>
+            <Dependent Role="Receteler">
+              <PropertyRef Name="HastaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HospitalEfAutomationModelStoreContainer">
+          <EntitySet Name="Doktorlar" EntityType="Self.Doktorlar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Hastalar" EntityType="Self.Hastalar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Kullanicilar" EntityType="Self.Kullanicilar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Poliklinikler" EntityType="Self.Poliklinikler" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Receteler" EntityType="Self.Receteler" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Doktorlar__Polik__4E88ABD4" Association="Self.FK__Doktorlar__Polik__4E88ABD4">
+            <End Role="Poliklinikler" EntitySet="Poliklinikler" />
+            <End Role="Doktorlar" EntitySet="Doktorlar" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Receteler__Dokto__5535A963" Association="Self.FK__Receteler__Dokto__5535A963">
+            <End Role="Doktorlar" EntitySet="Doktorlar" />
+            <End Role="Receteler" EntitySet="Receteler" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Receteler__Hasta__5441852A" Association="Self.FK__Receteler__Hasta__5441852A">
+            <End Role="Hastalar" EntitySet="Hastalar" />
+            <End Role="Receteler" EntitySet="Receteler" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HospitalEfAutomationModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Doktorlar">
+          <Key>
+            <PropertyRef Name="DoktorId" />
+          </Key>
+          <Property Name="DoktorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Brans" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Yas" Type="Int32" />
+          <Property Name="DiplomaNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PoliklinikId" Type="Int32" />
+          <NavigationProperty Name="Poliklinikler" Relationship="Self.FK__Doktorlar__Polik__4E88ABD4" FromRole="Doktorlar" ToRole="Poliklinikler" />
+          <NavigationProperty Name="Recetelers" Relationship="Self.FK__Receteler__Dokto__5535A963" FromRole="Doktorlar" ToRole="Receteler" />
+        </EntityType>
+        <EntityType Name="Hastalar">
+          <Key>
+            <PropertyRef Name="HastaId" />
+          </Key>
+          <Property Name="HastaId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="TcNo" Type="String" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="Yas" Type="Int32" />
+          <Property Name="Kilo" Type="Int32" />
+          <Property Name="Boy" Type="Int32" />
+          <NavigationProperty Name="Recetelers" Relationship="Self.FK__Receteler__Hasta__5441852A" FromRole="Hastalar" ToRole="Receteler" />
+        </EntityType>
+        <EntityType Name="Kullanicilar">
+          <Key>
+            <PropertyRef Name="KullaniciId" />
+          </Key>
+          <Property Name="KullaniciId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AdSoyad" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="KullaniciAdi" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Sifre" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mail" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Telefon" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Poliklinikler">
+          <Key>
+            <PropertyRef Name="PoliklinikId" />
+          </Key>
+          <Property Name="PoliklinikId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PoliklinikAd" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="KatNo" Type="Int32" />
+          <Property Name="OdaSayisi" Type="Int32" />
+          <Property Name="DoktorSayisi" Type="Int32" />
+          <NavigationProperty Name="Doktorlars" Relationship="Self.FK__Doktorlar__Polik__4E88ABD4" FromRole="Poliklinikler" ToRole="Doktorlar" />
+        </EntityType>
+        <EntityType Name="Receteler">
+          <Key>
+            <PropertyRef Name="ReceteId" />
+          </Key>
+          <Property Name="ReceteId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HastaId" Type="Int32" Nullable="false" />
+          <Property Name="DoktorId" Type="Int32" Nullable="false" />
+          <Property Name="IlacAdi" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="GunSayisi" Type="Int32" />
+          <Property Name="GunlukDoz" Type="Int32" />
+          <Property Name="Aciklama" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Doktorlar" Relationship="Self.FK__Receteler__Dokto__5535A963" FromRole="Receteler" ToRole="Doktorlar" />
+          <NavigationProperty Name="Hastalar" Relationship="Self.FK__Receteler__Hasta__5441852A" FromRole="Receteler" ToRole="Hastalar" />
+        </EntityType>
+        <Association Name="FK__Doktorlar__Polik__4E88ABD4">
+          <End Role="Poliklinikler" Type="Self.Poliklinikler" Multiplicity="0..1" />
+          <End Role="Doktorlar" Type="Self.Doktorlar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Poliklinikler">
+              <PropertyRef Name="PoliklinikId" />
+            </Principal>
+            <Dependent Role="Doktorlar">
+              <PropertyRef Name="PoliklinikId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Receteler__Dokto__5535A963">
+          <End Role="Doktorlar" Type="Self.Doktorlar" Multiplicity="1" />
+          <End Role="Receteler" Type="Self.Receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Doktorlar">
+              <PropertyRef Name="DoktorId" />
+            </Principal>
+            <Dependent Role="Receteler">
+              <PropertyRef Name="DoktorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Receteler__Hasta__5441852A">
+          <End Role="Hastalar" Type="Self.Hastalar" Multiplicity="1" />
+          <End Role="Receteler" Type="Self.Receteler" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hastalar">
+              <PropertyRef Name="HastaId" />
+            </Principal>
+            <Dependent Role="Receteler">
+              <PropertyRef Name="HastaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HospitalEfAutomationEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Doktorlars" EntityType="Self.Doktorlar" />
+          <EntitySet Name="Hastalars" EntityType="Self.Hastalar" />
+          <EntitySet Name="Kullanicilars" EntityType="Self.Kullanicilar" />
+          <EntitySet Name="Polikliniklers" EntityType="Self.Poliklinikler" />
+          <EntitySet Name="Recetelers" EntityType="Self.Receteler" />
+          <AssociationSet Name="FK__Doktorlar__Polik__4E88ABD4" Association="Self.FK__Doktorlar__Polik__4E88ABD4">
+            <End Role="Poliklinikler" EntitySet="Polikliniklers" />
+            <End Role="Doktorlar" EntitySet="Doktorlars" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Receteler__Dokto__5535A963" Association="Self.FK__Receteler__Dokto__5535A963">
+            <End Role="Doktorlar" EntitySet="Doktorlars" />
+            <End Role="Receteler" EntitySet="Recetelers" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Receteler__Hasta__5441852A" Association="Self.FK__Receteler__Hasta__5441852A">
+            <End Role="Hastalar" EntitySet="Hastalars" />
+            <End Role="Receteler" EntitySet="Recetelers" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HospitalEfAutomationModelStoreContainer" CdmEntityContainer="HospitalEfAutomationEntities">
+          <EntitySetMapping Name="Doktorlars">
+            <EntityTypeMapping TypeName="HospitalEfAutomationModel.Doktorlar">
+              <MappingFragment StoreEntitySet="Doktorlar">
+                <ScalarProperty Name="DoktorId" ColumnName="DoktorId" />
+                <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+                <ScalarProperty Name="Brans" ColumnName="Brans" />
+                <ScalarProperty Name="Yas" ColumnName="Yas" />
+                <ScalarProperty Name="DiplomaNo" ColumnName="DiplomaNo" />
+                <ScalarProperty Name="PoliklinikId" ColumnName="PoliklinikId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Hastalars">
+            <EntityTypeMapping TypeName="HospitalEfAutomationModel.Hastalar">
+              <MappingFragment StoreEntitySet="Hastalar">
+                <ScalarProperty Name="HastaId" ColumnName="HastaId" />
+                <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+                <ScalarProperty Name="TcNo" ColumnName="TcNo" />
+                <ScalarProperty Name="Yas" ColumnName="Yas" />
+                <ScalarProperty Name="Kilo" ColumnName="Kilo" />
+                <ScalarProperty Name="Boy" ColumnName="Boy" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Kullanicilars">
+            <EntityTypeMapping TypeName="HospitalEfAutomationModel.Kullanicilar">
+              <MappingFragment StoreEntitySet="Kullanicilar">
+                <ScalarProperty Name="KullaniciId" ColumnName="KullaniciId" />
+                <ScalarProperty Name="AdSoyad" ColumnName="AdSoyad" />
+                <ScalarProperty Name="KullaniciAdi" ColumnName="KullaniciAdi" />
+                <ScalarProperty Name="Sifre" ColumnName="Sifre" />
+                <ScalarProperty Name="Mail" ColumnName="Mail" />
+                <ScalarProperty Name="Telefon" ColumnName="Telefon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Polikliniklers">
+            <EntityTypeMapping TypeName="HospitalEfAutomationModel.Poliklinikler">
+              <MappingFragment StoreEntitySet="Poliklinikler">
+                <ScalarProperty Name="PoliklinikId" ColumnName="PoliklinikId" />
+                <ScalarProperty Name="PoliklinikAd" ColumnName="PoliklinikAd" />
+                <ScalarProperty Name="KatNo" ColumnName="KatNo" />
+                <ScalarProperty Name="OdaSayisi" ColumnName="OdaSayisi" />
+                <ScalarProperty Name="DoktorSayisi" ColumnName="DoktorSayisi" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Recetelers">
+            <EntityTypeMapping TypeName="HospitalEfAutomationModel.Receteler">
+              <MappingFragment StoreEntitySet="Receteler">
+                <ScalarProperty Name="ReceteId" ColumnName="ReceteId" />
+                <ScalarProperty Name="HastaId" ColumnName="HastaId" />
+                <ScalarProperty Name="DoktorId" ColumnName="DoktorId" />
+                <ScalarProperty Name="IlacAdi" ColumnName="IlacAdi" />
+                <ScalarProperty Name="GunSayisi" ColumnName="GunSayisi" />
+                <ScalarProperty Name="GunlukDoz" ColumnName="GunlukDoz" />
+                <ScalarProperty Name="Aciklama" ColumnName="Aciklama" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
